@@ -13,6 +13,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 
 ## [Unreleased]
+### Fixed
+- DER encoding of lengths of 128 bytes or more (long form), which threw or wrote `[object Undefined]`
 
 ## [1.2.0] - 2026-05-29
 ### Changed
