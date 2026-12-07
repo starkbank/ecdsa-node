@@ -24,7 +24,15 @@ npm install starkbank-ecdsa
 
 ### Curves
 
-We currently support `secp256k1` and `prime256v1` (P-256), but you can add more curves to the project. You just need to use the `curve.add()` function.
+We currently support the following curves, but you can add more to the project with the `curve.add()` function:
+
+| Curve | Alias | Default hash |
+|---|---|---|
+| `secp256k1` | | SHA-256 |
+| `prime256v1` (P-256) | `p256` | SHA-256 |
+| `secp384r1` (P-384) | `p384` | SHA-384 |
+
+`Ecdsa.sign()` and `Ecdsa.verify()` use the default hash of the key's curve when no hash is given; an explicit hash name (e.g. `"sha512"`) always wins.
 
 ### Speed
 
