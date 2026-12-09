@@ -24,7 +24,15 @@ npm install starkbank-ecdsa
 
 ### Curves
 
-We currently support `secp256k1` and `prime256v1` (P-256), but you can add more curves to the project. You just need to use the `curve.add()` function.
+We currently support the following curves, but you can add more to the project with the `curve.add()` function:
+
+| Curve | Alias | Default hash |
+|---|---|---|
+| `secp256k1` | | SHA-256 |
+| `prime256v1` (P-256) | `p256` | SHA-256 |
+| `secp384r1` (P-384) | `p384` | SHA-384 |
+
+`Ecdsa.sign()` and `Ecdsa.verify()` use the default hash of the key's curve when no hash is given; an explicit hash name (e.g. `"sha512"`) always wins.
 
 ### Speed
 
@@ -44,9 +52,10 @@ How to sign a json message for [Stark Bank]:
 var ellipticcurve = require("starkbank-ecdsa");
 var Ecdsa = ellipticcurve.Ecdsa;
 var PrivateKey = ellipticcurve.PrivateKey;
+var File = ellipticcurve.utils.File;
 
-// Generate privateKey from PEM string
-var privateKey = PrivateKey.fromPem("-----BEGIN EC PARAMETERS-----\nBgUrgQQACg==\n-----END EC PARAMETERS-----\n-----BEGIN EC PRIVATE KEY-----\nMHQCAQEEIODvZuS34wFbt0X53+P5EnSj6tMjfVK01dD1dgDH02RzoAcGBSuBBAAK\noUQDQgAE/nvHu/SQQaos9TUljQsUuKI15Zr5SabPrbwtbfT/408rkVVzq8vAisbB\nRmpeRREXj5aog/Mq8RrdYy75W9q/Ig==\n-----END EC PRIVATE KEY-----\n");
+// Read the private key you registered with Stark Bank from its PEM file
+var privateKey = PrivateKey.fromPem(File.read("privateKey.pem"));
 
 // Create message from json
 let message = JSON.stringify({
