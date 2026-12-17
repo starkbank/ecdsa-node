@@ -9,8 +9,9 @@ const {RandomInteger, modulo} = require("./utils/integer");
 
 class Ecdsa {
 
-    static sign(message, privateKey, hashfunc = "sha256") {
+    static sign(message, privateKey, hashfunc = null) {
         let curve = privateKey.curve;
+        hashfunc = hashfunc || _defaultHash(curve);
         let byteMessage = crypto.createHash(hashfunc).update(message).digest();
         let numberMessage = BinaryAscii.numberFromHex(byteMessage.toString("hex"), curve.nBitLength);
 
@@ -34,8 +35,9 @@ class Ecdsa {
         return new Signature(r, s, recoveryId);
     }
 
-    static verify(message, signature, publicKey, hashfunc = "sha256") {
+    static verify(message, signature, publicKey, hashfunc = null) {
         let curve = publicKey.curve;
+        hashfunc = hashfunc || _defaultHash(curve);
         let byteMessage = crypto.createHash(hashfunc).update(message).digest();
         let numberMessage = BinaryAscii.numberFromHex(byteMessage.toString("hex"), curve.nBitLength);
 
@@ -62,6 +64,15 @@ class Ecdsa {
         }
         return v.x.mod(curve.N).eq(r);
     }
+}
+
+
+function _defaultHash(curve) {
+    let hashfunc = "sha256";
+    if (String(curve.oid) === "1,3,132,0,34") {
+        hashfunc = "sha384";
+    }
+    return hashfunc;
 }
 
 
